@@ -2,25 +2,29 @@ The following recommends a strategy for working with structured libraries with
 subdirectories that is backward-compatible with existing code and portable
 across platforms.
 
-# Requirements
+## Syntax 
 
 The desired syntax should be as follows.
 
     shortname    : "full.path.to.file"
 
-## Path Separator
+### Path Separator
 
 Spin will use the dot character (`'.'`) as the path separator.
 
-## File Extension
+### File Extension
 
 Passing the `.spin` file extension is allowed, but discouraged. If the name 
 `"object.spin"` is passed as an include, the compiler will search first for an
 object named `"object.spin.spin"` and then for `"object.spin"`.
 
+### Case Sensitivity
+
 It is recommended to treat object inclusions as case-sensitive for portability.
 
-## Subdirectories Only
+## Key Issues
+
+### Subdirectories Only
 
 Included objects must exist in a subdirectory of the current workspace or 
 library path. This allows zip archiving without modifying OBJ includes in 
@@ -41,7 +45,7 @@ Invalid paths:
     .usr.lib.include.driver
     ...include.......CrazyDestination.spin
 
-## Library Paths, NOT Search Paths
+### Library Paths, NOT Search Paths
 
 Spin should not recursively search directories for a named Spin file. Recursive 
 search is very likely to result in collisions in projects that have a regular 
