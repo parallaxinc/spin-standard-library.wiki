@@ -4,7 +4,7 @@ across platforms.
 
 ## Syntax 
 
-The desired syntax should be as follows.
+The syntax is as follows.
 
     shortname    : "full.path.to.file"
 
@@ -144,3 +144,72 @@ Here, the object is found. There *is* an `object.spin` file in `object/object/`.
             ├── object.spin
             └── object
 
+## Implementation
+
+Here is a sample implementation written in Python. It assumes the Spin Standard Library and LameStation SDK are available in the given locations.
+
+```python
+#!/usr/bin/env python
+import os
+
+def get_next_split(directory, obj):
+    pieces = obj.split('.')
+
+    if len(pieces) > 1:
+        return os.path.join(directory, pieces[0]), '.'.join(pieces[-len(pieces)+1:])
+    elif len(pieces) == 1:
+        return os.path.join(directory, pieces[0]), ""
+    else:
+        return "", ""
+
+def get_path(name, includes):
+
+    for include in includes:
+        obj = name
+        directory = include
+
+        while len(obj) > 0:
+            filename = os.path.join(directory, obj)
+            
+            if os.path.isfile(filename+".spin"):
+                return filename
+            elif os.path.isfile(filename):
+                return filename
+
+            directory, obj = get_next_split(directory, obj)
+
+    return ""
+
+def file_exists(name, includes):
+    filename = get_path(name, includes)
+    if filename == "":
+        print "NOT FOUND: '"+name+"'"
+    else:
+        print "    FOUND: '"+filename+"'"
+
+includes = ["/home/brett/Projects/spin-standard-library/library/","/home/brett/Projects/lamestation-sdk/"]
+
+file_exists("", includes)
+file_exists("SpatialSoundDemo", includes)
+file_exists("SpatialSoundDemo.spin", includes)
+file_exists("demos.signal.SpatialSoundDemo", includes)
+file_exists("demos.signal.SpatialSoundDemo.spin", includes)
+file_exists("demos.signal.SpatialSoundDemo.spin.spin", includes)
+file_exists("signal.spatializer.spin", includes)
+file_exists("templates.Basic", includes)
+file_exists("LameGFX", includes)
+```
+
+Running this code should give the following results:
+
+```
+NOT FOUND: ''
+NOT FOUND: 'SpatialSoundDemo'
+NOT FOUND: 'SpatialSoundDemo.spin'
+    FOUND: '/home/brett/Projects/spin-standard-library/library/demos/signal/SpatialSoundDemo'
+    FOUND: '/home/brett/Projects/spin-standard-library/library/demos/signal/SpatialSoundDemo.spin'
+NOT FOUND: 'demos.signal.SpatialSoundDemo.spin.spin'
+    FOUND: '/home/brett/Projects/spin-standard-library/library/signal.spatializer.spin'
+    FOUND: '/home/brett/Projects/spin-standard-library/library/templates/Basic'
+    FOUND: '/home/brett/Projects/lamestation-sdk/LameGFX'
+```
