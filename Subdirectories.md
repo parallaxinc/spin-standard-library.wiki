@@ -65,9 +65,9 @@ changed.
 
 ### Included Object Scope
 
-If included objects include other objects, these should be searched for in the directory where the object resides, and then the system paths. The path of the *including* object should not be searched, as this could lead to undefined results.
+If included objects include other objects, these should be searched for in the directory where the object resides, and then the system paths, in that order. The path of the *including* object should not be searched, as this could lead to undefined results.
 
-Say we have a project in `folder1` includes objects from `library1` and `library2`. If an object in `library1` includes other objects, it can only find these objects in `library1` and `library2`. It knows nothing about the context of the original including object in `folder1`.
+For example, say an object in `folder1` includes objects from `library1` and `library2`. If an object in `library1` includes other objects, these objects can only be found in `library1` and `library2`. It knows nothing about the context of the original including object in `folder1`.
 
 ### Library Order
 
